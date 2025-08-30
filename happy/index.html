@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>С Днём Рождения 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('https://i.pinimg.com/originals/4b/3e/14/4b3e148e04f21d1a8f314c8cfa3d7dfb.jpg') center/cover no-repeat;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      color: #ff4da6;
+      text-align: center;
+    }
+
+    #playBtn {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 20px 40px;
+      font-size: 22px;
+      background-color: rgba(255, 128, 191, 0.9);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 153, 204, 0.7);
+      z-index: 10;
+      transition: background 0.3s;
+    }
+
+    #playBtn:hover {
+      background-color: rgba(255, 77, 166, 0.8);
+    }
+
+    .container {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .side-img {
+      width: 250px;
+      border: 5px solid #ffb6d9;
+      border-radius: 20px;
+      margin: 0 20px;
+      box-shadow: 0 0 20px #ffb6d9;
+      opacity: 0;
+      transform: translateY(-50px);
+      transition: opacity 1s, transform 1s;
+    }
+
+    .side-img.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .text-box {
+      max-width: 500px;
+      background: rgba(255, 240, 250, 0.9);
+      padding: 30px;
+      border-radius: 25px;
+      border: 3px solid #ff80bf;
+      box-shadow: 0 0 25px #ff99cc;
+      font-size: 18px;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s, transform 1s;
+    }
+
+    .text-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      color: #ff3399;
+      font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="playBtn">Начать поздравление 🎵</button>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container" id="content">
+    <img src="monkry.jpg" alt="Фото 1" class="side-img" id="img1">
+    
+    <div class="text-box" id="textBox">
+      <h1>С днём рождения!!! 🩷🩷🩷</h1>
+      <p>
+        Привет, братПтичкаа 🕊️✨ Поздравляю тебя с наступающим (или уже наступившим) днём рождения!  
+        Желаю тебе всего самого светлого и доброго в этой жизни.  
+        Оставайся такой же жизнерадостной, милой, доброй, красивой и разносторонней девушкой!  
+      </p>
+      <p>
+        Я искренне верю, что ты станешь самым лучшим доктором на свете 🩺💫 — потому что у тебя уже есть главное: доброе сердце и желание помогать другим.  
+      </p>
+      <p>
+        Этот сайт — мой ещё один маленький подарок для тебя. Пусть он напомнит, что рядом всегда есть люди, которые ценят и верят в тебя.  
+        Спасибо, что ты есть, и ещё раз с днём рождения! 🎉  
+      </p>
+    </div>
+
+    <img src="monkey.jpg" alt="Фото 2" class="side-img" id="img2">
+  </div>
+
+  <script>
+    const btn = document.getElementById('playBtn');
+    const music = document.getElementById('music');
+    const container = document.getElementById('content');
+    const textBox = document.getElementById('textBox');
+    const img1 = document.getElementById('img1');
+    const img2 = document.getElementById('img2');
+
+    btn.addEventListener('click', () => {
+      music.play();
+      container.style.display = 'flex';
+      setTimeout(() => img1.classList.add('show'), 200);
+      setTimeout(() => textBox.classList.add('show'), 800);
+      setTimeout(() => img2.classList.add('show'), 1600);
+      btn.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
